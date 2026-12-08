@@ -1,0 +1,24 @@
+def unify(x, y, substitution):
+    if x == y:
+        return substitution
+
+    if x.islower():
+        substitution[x] = y
+        return substitution
+
+    if y.islower():
+        substitution[y] = x
+        return substitution
+
+    return None
+
+x = input("Enter first term: ")
+y = input("Enter second term: ")
+
+result = unify(x, y, {})
+
+if result is not None:
+    print("Unification successful")
+    print("Substitution:", result)
+else:
+    print("Unification failed")
