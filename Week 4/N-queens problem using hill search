@@ -1,0 +1,21 @@
+def f(x):
+    return -(x - 3) ** 2 + 9
+
+x = 0
+step = 0.1
+
+while True:
+    left = x - step
+    right = x + step
+
+    if f(left) > f(x):
+        x = left
+
+    elif f(right) > f(x):
+        x = right
+
+    else:
+        break
+
+print("Maximum point:", x)
+print("Maximum value:", f(x))
