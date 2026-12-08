@@ -1,0 +1,35 @@
+import random
+import math
+
+def objective(x):
+    return -(x * x) + 4 * x
+
+def simulated_annealing():
+    current = random.randint(0, 10)
+    temperature = 100
+    cooling_rate = 0.95
+
+    while temperature > 0.1:
+
+        new = current + random.choice([-1, 1])
+
+        if 0 <= new <= 10:
+            delta = objective(new) - objective(current)
+
+            if delta > 0:
+                current = new
+
+            else:
+                probability = math.exp(delta / temperature)
+
+                if random.random() < probability:
+                    current = new
+
+        temperature *= cooling_rate
+
+    return current
+
+best = simulated_annealing()
+
+print("Best solution:", best)
+print("Maximum value:", objective(best))
