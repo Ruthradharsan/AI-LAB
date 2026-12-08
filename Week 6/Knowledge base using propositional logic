@@ -1,0 +1,21 @@
+from itertools import product
+
+def implies(p, q):
+    return not p or q
+
+entails = True
+
+print("P\tQ\tKB")
+
+for p, q in product([True, False], repeat=2):
+    kb = implies(p, q) and p
+
+    print(p, "\t", q, "\t", kb)
+
+    if kb and not q:
+        entails = False
+
+if entails:
+    print("KB entails Q")
+else:
+    print("KB does not entail Q")
