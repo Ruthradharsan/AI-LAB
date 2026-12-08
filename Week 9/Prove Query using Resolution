@@ -1,0 +1,40 @@
+def resolve(c1, c2):
+    for literal in c1:
+        if literal.startswith("~"):
+            complement = literal[1:]
+        else:
+            complement = "~" + literal
+
+        if complement in c2:
+            result = (c1 - {literal}) | (c2 - {complement})
+            return result
+
+    return None
+
+# Convert P -> Q into ~P OR Q
+c1 = {"~P", "Q"}
+
+# Fact P
+c2 = {"P"}
+
+# Negated query ~Q
+c3 = {"~Q"}
+
+print("Initial clauses:")
+print(c1)
+print(c2)
+print(c3)
+
+# First resolution
+r1 = resolve(c1, c2)
+print("First resolution:", r1)
+
+# Second resolution
+r2 = resolve(r1, c3)
+print("Second resolution:", r2)
+
+if r2 == set():
+    print("Empty clause obtained")
+    print("Query is proved")
+else:
+    print("Query is not proved")
