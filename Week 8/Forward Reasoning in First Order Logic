@@ -1,0 +1,30 @@
+facts = [
+    ("John", "Mary"),
+    ("Mary", "Sam"),
+    ("Sam", "David")
+]
+
+print("Knowledge Base:")
+for x, y in facts:
+    print("Parent(", x, ",", y, ")")
+
+print("\nForward Reasoning:")
+
+for x, y in facts:
+    for a, b in facts:
+        if y == a:
+            print("Grandparent(", x, ",", b, ")")
+
+query = ("John", "Sam")
+
+found = False
+
+for x, y in facts:
+    for a, b in facts:
+        if y == a and (x, b) == query:
+            found = True
+
+if found:
+    print("\nQuery proved: John is Grandparent of Sam")
+else:
+    print("\nQuery not proved")
